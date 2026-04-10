@@ -1,0 +1,24 @@
+.hedi{
+    text-align: center;
+    color: brown;
+    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+}
+
+.divo{
+    height: 150px;
+    text-align: center;
+    background-color: aquamarine;
+}
+
+button{
+    height: 35px;
+    width: 100px;
+    background-color: aqua;
+    border: 2px solid black;
+}
+
+#foo{
+    
+    text-align: center;
+    background-color: rgb(250, 222, 4); 
+}

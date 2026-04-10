@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        *{
+            margin: 0px;
+            padding: 0px;
+            text-align: center;
+        }
+
+        h1{
+            
+            background-color: black;
+            color: aliceblue;
+            height:5rem;
+            line-height: 5rem;
+        }
+        .container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 3rem;
+            margin-top: 5rem;
+            flex-wrap: wrap;
+        }
+        .choice{
+            height: 160px;
+            width: 160px;
+            display: flex;
+            border-radius: 50%;
+            justify-content: center;
+            align-items: center;
+        }
+
+        img{
+            height: 150px;
+            width: 150px;
+            object-fit: cover;
+            border-radius: 50%;
+            background-color: antiquewhite;
+        }
+        img:hover{
+            cursor: cell;
+            background-color: #b4bbc3;
+        }
+
+        .scores{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 3rem;
+            margin-top: 4rem;
+            font-size: 20px;
+        }
+
+        .msg {
+        margin-top: 5rem;
+    }
+
+    #pmsg {
+        background-color: #081b31;
+        color: #fff;
+        font-size: 2rem;
+        display: inline;
+        padding: 1rem;
+        border-radius: 1rem;
+    }
+
+    #reset{
+        margin-top: 2rem;
+        background-color: #081b31;
+        color: #fff;
+        font-size: 2rem;
+        padding: 1rem;
+        border-radius: 1rem;
+    }
+    </style>
+</head>
+<body>
+    <h1>STONE PAPER SCISSOR</h1>
+    <div class="container">
+        <div class="choice" id="stone">
+            <img src="10stone.png">
+        </div>
+        <div class="choice" id="paper">
+            <img src="10paper.png">
+        </div>
+        <div class="choice" id="sis">
+            <img src="10sis.png">
+        </div>
+    </div>
+
+    <div class="scores">
+        <div class="user">
+            <p id="user-sc">0</p>
+            <p>user</p>
+        </div>
+        <div class="comp">
+            <p id="comp-sc">0</p>
+            <p>computer</p>
+        </div>
+    </div>
+
+    <div class="msg">
+        <p id="pmsg">message</p>
+    </div>
+
+    <button id="reset">
+        Reset
+    </button>
+
+    <script>
+        let cho=document.querySelectorAll(".choice");
+        let mess=document.querySelector("#pmsg");
+        let usermess=document.querySelector("#user-sc");
+        let compmess=document.querySelector("#comp-sc");
+        let restt=document.querySelector("#reset");
+        let userscore=0;
+        let compscore=0;
+        let options=["stone","paper","sis"];
+
+        restt.onclick=()=>{
+            userscore=0;
+            compscore=0;
+            mess.innerText="message";
+            usermess.innerText=0;
+            compmess.innerText=0;
+        }
+
+        cho.forEach((choice)=>{
+            choice.addEventListener("click",()=>{
+                let user_input=choice.getAttribute("id")
+                let comp_input=comchose();
+                checkResult(user_input,comp_input);
+            })
+            
+        })
+
+
+        let comchose=()=>{
+            let comin=Math.floor(Math.random()*3);
+            return options[comin];
+        }
+
+        function checkResult(user_input,comp_input){
+            if(user_input===comp_input){
+                mess.innerText="ITS Draw";
+            }else{
+                if(user_input=="stone"){
+                    if(comp_input=="paper"){
+                        mess.innerText=`Comp win! Computer ${comp_input} beats ${user_input}`;
+                        compscore++;
+                        compmess.innerText=compscore;
+                    }else{
+                        mess.innerText=`You win! Your ${user_input} beats ${comp_input}`;
+                        userscore++;
+                        usermess.innerText=userscore;
+                    }
+                }else if(user_input=="paper"){
+                    if(comp_input=="stone"){
+                        mess.innerText=`You win! Your ${user_input} beats ${comp_input}`;
+                        userscore++;
+                        usermess.innerText=userscore;
+                    }else{
+                        mess.innerText=`Comp win! Computer ${comp_input} beats ${user_input}`;
+                        compscore++;
+                        compmess.innerText=compscore;
+                    }
+                }else{
+                    if(comp_input=="stone"){
+                        mess.innerText=`Comp win! Computer ${comp_input} beats ${user_input}`;
+                        compscore++;
+                        compmess.innerText=compscore;
+                    }else{
+                        mess.innerText=`You win! Your ${user_input} beats ${comp_input}`;
+                        userscore++;
+                        usermess.innerText=userscore;
+                    }
+                }
+            }
+        }
+    </script>
+</body>
+</html>

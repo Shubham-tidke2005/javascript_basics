@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            text-align: center;
+            background-color: aquamarine;
+        }
+
+        h1{
+            font-size: 10vmin;
+        }
+        .cont{
+            height: 70vh;
+            display: flex;
+            background-color: rgb(155, 206, 251);
+            justify-content: center;
+            align-items: center;
+        }
+
+        .game{
+            height: 60vmin;
+            width: 60vmin;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 1.5vmin;
+        }
+
+        #box{
+            height: 18vmin;
+            width: 18vmin;
+            border-radius:1px;
+            border-radius:1rem;
+            box-shadow:0 0 1rem;
+            font-size: 8vmin;
+            background-color: rgb(252, 246, 163);
+            color: black;
+        }
+
+        #resetbtn{
+            
+            padding: 0.5rem;
+            margin-top: 1rem;
+            border-radius:1px;
+            border-radius:1rem;
+            box-shadow:0 0 1rem;
+            font-size: 6vmin;
+        }
+
+        .winner{
+            font-size: 4vmin;
+            color: crimson;
+            text-decoration: solid;
+        }
+    </style>
+</head>
+<body>
+    <h1><i>Tic Tac Toe</i></h1>
+    <b><p class="winner"></p><br></b>
+    <div class="cont">
+    <div class="game">
+        <button id="box"></button>
+        <button id="box"></button>
+        <button id="box"></button>
+        <button id="box"></button>
+        <button id="box"></button>
+        <button id="box"></button>
+        <button id="box"></button>
+        <button id="box"></button>
+        <button id="box"></button>
+        
+    </div>
+    </div>
+    <button id="resetbtn">Reset</button>
+<br>
+
+    
+
+    <script>
+        let boxes=document.querySelectorAll("#box");
+        let winner=document.querySelector(".winner");
+        let reset=document.querySelector("#resetbtn");
+        let chance=true;  //x-true y-false
+        let cnt=0;
+        let winfound=false;
+        let winnercond=[
+            [0,1,2],
+            [3,4,5],
+            [6,7,8],
+            [0,3,6],
+            [1,4,7],
+            [2,5,8],
+            [0,4,8],
+            [2,4,6]
+        ];
+
+        boxes.forEach((box)=>{
+            box.addEventListener("click",()=>{
+                cnt++;
+                if(chance){
+                    box.innerHTML="X"
+                    chance=false;
+                }else{
+                    box.innerHTML="O"
+                    chance=true;                    
+                }
+                box.disabled=true;
+                chechwinner();
+                if(winfound){
+                    return;
+                }
+                if(cnt==9){
+                        winner.innerHTML="IT IS DRAW!";
+                        cnt=0;
+                        return;
+                }
+                
+               
+            })
+            
+        })
+
+
+        reset.addEventListener("click",()=>{
+            chance=true;
+            cnt=0;
+            for(let con of winnercond){
+                boxes[con[0]].innerHTML="";
+                boxes[con[1]].innerHTML="";
+                boxes[con[2]].innerHTML="";
+            }
+            
+            for(let box of boxes){
+                box.disabled=false;
+            }
+
+            winner.innerText="";
+
+        })
+            
+
+        function chechwinner(){
+            for(let con of winnercond){
+                let var1=boxes[con[0]].innerText;
+                let var2=boxes[con[1]].innerText;
+                let var3=boxes[con[2]].innerText;
+
+                if(var1!="" && var2!="" && var3!="" ){
+                    if(var1==var2 && var2==var3){
+                        winner.innerHTML="winner is: "+var1;
+                        winfound=true;
+                        for(let box of boxes){
+                            box.disabled=true;
+                        }return;
+                    }
+                }
+
+            }
+        }
+        
+
+
+        
+    </script>
+</body>
+</html>
